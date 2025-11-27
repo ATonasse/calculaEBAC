@@ -1,0 +1,120 @@
+#Como executar o arquivo .sh
+
+
+#1 Tornar o arquivo executável
+chmod +x calculadora.sh
+
+#2 Ajustar permissões: dono pode escrever, outros só ler
+chmod 744 calculadora.sh
+
+#3 Executar o script
+./calculadora.sh
+
+
+#Explicação do código
+
+#1 Definição da função
+def calculadora():
+
+
+Cria uma função chamada calculadora, que vai conter todo o funcionamento do programa.
+
+#2 Loop infinito
+while True:
+
+
+Mantém a calculadora funcionando continuamente até que o usuário escolha sair.
+Só termina quando ocorre um break.
+
+#3 Exibição do menu
+print("\n Olá, vamos Calcular?")
+print("Selecione uma operação:")
+print("1. Adição (+)")
+print("2. Subtração (-)")
+print("3. Multiplicação (*)")
+print("4. Divisão (/)")
+print("5. Sair")
+
+
+Mostra um menu com as opções disponíveis para o usuário escolher qual operação quer.
+
+#4 Leitura da escolha
+escolha = input("Escolha uma opção (1/2/3/4/5): ")
+
+
+O programa lê a opção digitada pelo usuário como texto.
+
+#5 Verificação se o usuário quer sair
+if escolha == '5':
+    print("Saindo da calculadora...")
+    break
+
+
+Se o usuário digitar 5, o programa encerra o loop com break e a calculadora termina.
+
+#6 Verificação se a escolha é válida (1 a 4)
+if escolha in ('1', '2', '3', '4'):
+
+
+Só entra aqui se a opção for uma das operações matemáticas.
+Se não for, o programa pula para o else e avisa erro.
+
+#7 Entrada dos números
+try:
+    num1 = input("Digite o primeiro número: ")
+    num2 = input("Digite o segundo número: ")
+    num1 = float(num1)
+    num2 = float(num2)
+except ValueError:
+    print("Entrada inválida. Por favor, digite apenas números.")
+    continue
+
+
+O programa pede dois números.
+
+Converte ambos para float.
+
+Se o usuário digitar letras ou algo inválido, o ValueError é acionado.
+
+Nesse caso, uma mensagem de erro aparece e o continue volta ao início do loop.
+
+#8 Execução da operação escolhida
+Adição
+if escolha == '1':
+    resultado = num1 + num2
+    print(f"A soma entre {num1} e {num2} é: {resultado}")
+
+Subtração
+elif escolha == '2':
+    resultado = num1 - num2
+    print(f"A subtração entre {num1} e {num2} é: {resultado}")
+
+Multiplicação
+elif escolha == '3':
+    resultado = num1 * num2
+    print(f"A multiplicação entre {num1} e {num2} é: {resultado}")
+
+Divisão com verificação
+elif escolha == '4':
+    if num2 == 0:
+        print("Erro: Divisão por zero!")
+    else:
+        resultado = num1 / num2
+        print(f"A divisão entre {num1} e {num2} é: {resultado}")
+
+
+Antes de dividir, o código verifica se o divisor é zero.
+Dividir por zero gera erro, então ele exibe uma mensagem caso isso aconteça.
+
+#9 Caso o usuário digite uma opção inválida
+else:
+    print("Opção inválida. Por favor, escolha um número de 1 a 5.")
+
+
+Esse trecho só executa se a escolha não for 1, 2, 3, 4 ou 5.
+
+#10 Chamada da função
+calculadora()
+
+
+Faz a calculadora começar a funcionar.
